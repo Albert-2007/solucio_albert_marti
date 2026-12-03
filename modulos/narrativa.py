@@ -137,6 +137,9 @@ def escena_desvan_ritual(jugador:dict)->str:
     return destino
 
 def determinar_final(jugador:dict, escapo_con_exito:bool, pacto_aceptado:bool=False)-> tuple:
+    """
+    Determina el desenlace de la partida segun la vida, cordura, turnos, reliquias y decisiones del jugador.
+    """
     if jugador["vida"]<=0:
         return ("colapso_fisico", "tu cuerpo no ha soportado las heridas y has caido en la oscuridad.")
     elif jugador["cordura"]<=0:
