@@ -1,4 +1,4 @@
-import combate
+from modulos import combate
 mapa_mansion={"vestibulo": ["biblioteca", "botica", "sotano"],
     "biblioteca": ["vestibulo", "capilla"],
     "botica": ["vestibulo", "sotano"],
@@ -49,7 +49,7 @@ def escena_biblioteca(jugador:dict)->str:
         destino = "capilla"
     else:
         destino = "biblioteca"
-        return destino
+    return destino
     
 
 def escena_botica(jugador:dict)->str:
@@ -78,8 +78,8 @@ def escena_sotano(jugador:dict)->str:
     print("Hubicacion actual: sotano")
     print("¡Un espectro te ataca en la oscuridad!")
     monstruo = combate.crear_monstruo("espectro")
-    combate = combate.resolver_turno_combate(jugador, monstruo, "atacar")
-    print(combate["mensaje"])
+    resultado = combate.resolver_turno_combate(jugador, monstruo, "atacar")
+    print(resultado["mensaje"])
     if jugador["vida"] <= 0 or jugador["cordura"] <= 0:
         destino = "fin"
     else:

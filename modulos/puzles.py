@@ -1,7 +1,13 @@
 def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
+    """
+    Calcula y devuelve la hora resultante tras sumar una cantidad de horas a la hora actual de un reloj analógico.
+    """
     return ((hora_actual - 1 + horas_a_sumar) % 12) + 1
 
 def evaluar_codigo_caja_fuerte(intento:str, codigo_secreto:str)->tuple:
+    """
+    Compara el intento con el codigo secreto de la caja fuerte y devuelve una tupla.
+    """
     if len(intento) != len(codigo_secreto):
         return (0, 0)
     aciertos_posicion=0
@@ -24,6 +30,10 @@ def evaluar_codigo_caja_fuerte(intento:str, codigo_secreto:str)->tuple:
     return(aciertos_posicion, aciertos_fuera_posicion)
 
 def evaluar_proximidad_ritual(codigo_secreto:int, intento:int)->str:
+    """
+    Evalúa la cercania entre el intento del jugador y el código secreto del ritual,
+    devolviendo una pista de temperatura y direccion.
+    """
     if codigo_secreto==intento:
         return "EXACTO"
     elif codigo_secreto>intento:
@@ -38,9 +48,17 @@ def evaluar_proximidad_ritual(codigo_secreto:int, intento:int)->str:
             return "FRIO_MENOR"
 
 def verificar_palabra_clave(intento:str, solucion:str)->bool:
+    """
+    Comprueba si el intento del jugador coincide con la palabra clave solucion,
+    ignorando mayusculas y espacios extra al principio o al final.
+    """
     return intento.lower().strip() == solucion.lower().strip()
 
 def desactivar_mecanismo(opcion_elegida:str, opciones_seguras:list)->bool:
+    """
+    Verifica si la opción elegida por el jugador se encuentra dentro de la lista de
+    opciones seguras y devuelve un booleano.
+    """
     limpiar_opcion=opcion_elegida.lower().strip()
     for opcion in opciones_seguras:
         if limpiar_opcion==opcion.lower().strip():

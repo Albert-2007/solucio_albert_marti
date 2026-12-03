@@ -1,6 +1,10 @@
 import random
 
 def crear_monstruo(tipo: str) -> dict:
+    """
+    Crea y devuelve el diccionario de atributos de un enemigo a partir del bestiario.
+    si el tipo no existe, genera un 'cuervo_sombrio' por defecto.
+    """
     bestiario = {
         "cuervo_sombrio": {"vida": 40, "ataque_min": 6, "ataque_max": 12, "debilidad": "linterna", "probabilidad_huida": 50},
         "espectro": {"vida": 55, "ataque_min": 8, "ataque_max": 16, "debilidad": "vela_negra", "probabilidad_huida": 35},
@@ -16,6 +20,9 @@ def crear_monstruo(tipo: str) -> dict:
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    """
+    Calcula el daño del ataque del jugador aplicando un bonus de +10 si posee la debilidad del monstruo.
+    """
     if dados_manuales is not None:
         dano_base = dados_manuales
     else:
@@ -35,6 +42,9 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    """
+    Calcula y devuelve el daño del ataque del monstruo de forma aleatoria dentro de su rango o usa el valor manual indicado.
+    """
     if dado_manual is not None:
         resultado_dado_manual = dado_manual
     else:
@@ -43,6 +53,9 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    """
+    Resuelve un turno de combate, actualiza los estados del jugador y del monstruo y devuelve el diccionario con el resumen del turno.
+    """
     resultado = {
         "huida_exitosa": False,
         "dano_monstruo_recibido": 0,
