@@ -77,5 +77,5 @@ def main():
     print(f"  DESENLACE: {cod_final.upper()}  ")
     print("=" * 60)
     print(f"\n{desc}\n")
-
-
+if __name__=="__main__":
+    main()
